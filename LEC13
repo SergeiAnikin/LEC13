@@ -1,0 +1,163 @@
+#include <iostream>
+#include <limits>
+#include <cstdlib> 
+
+using namespace std;
+
+
+    void clearConsole()
+    {
+#ifdef _WIN32
+        system("cls");
+#else
+        system("clear");
+#endif
+    }
+
+    void drawLine() {
+        clearConsole();
+        cout << "[ + ] Фигура: \"Линия\"" << endl;
+        cout << endl << "[ ! ] Функция линии в разработке..." << endl;
+        cout << endl << "Нажмите Enter для возврата в меню...";
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+        cin.get();
+    }
+
+    void drawSquare() {
+        clearConsole();
+
+        cout << "[ + ] Фигура: \"Квадрат\"" << endl << endl;
+
+        cout << "[ 1 ] Заполненный" << endl;
+        cout << "[ 2 ] Пустой" << endl << endl;
+
+        int squareType;
+        while (true) {
+            cout << "[ + ] Выберите тип: ";
+            cin >> squareType;
+
+            if (cin.fail()) {
+                cin.clear();
+                cin.ignore(numeric_limits<streamsize>::max(), '\n');
+                cout << "[ ! ] Введите число 1 или 2" << endl;
+            }
+            else if (squareType == 1 || squareType == 2) {
+                break;
+            }
+            else {
+                cout << "[ ! ] Пожалуйста, выберите 1 или 2" << endl;
+            }
+        }
+
+        clearConsole();
+        cout << "[ + ] Фигура: \"Квадрат\"" << endl << endl;
+
+        int size;
+        while (true) {
+            cout << "[ + ] Размер: ";
+            cin >> size;
+
+            if (cin.fail()) {
+                cin.clear();
+                cin.ignore(numeric_limits<streamsize>::max(), '\n');
+                cout << "[ ! ] Введите целое число" << endl;
+            }
+            else if (size > 0) {
+                break;
+            }
+            else {
+                cout << "[ ! ] Размер должен быть положительным числом" << endl;
+            }
+        }
+
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+        char texture;
+        while (true) {
+            string input;
+            cout << "[ + ] Текстура: ";
+            getline(cin, input);
+
+            if (input.length() == 1) {
+                texture = input[0];
+                break;
+            }
+            else {
+                cout << "[ ! ] Введите один символ" << endl;
+            }
+        }
+
+        clearConsole();
+        cout << "[ + ] Фигура: \"Квадрат\"" << endl << endl;
+        cout << "[ + ] Результат:" << endl << endl;
+
+        if (squareType == 1) {
+            for (int i = 0; i < size; i++) {
+                for (int j = 0; j < size; j++) {
+                    cout << texture << "   ";
+                }
+                cout << endl;
+            }
+        }
+        else {
+            for (int i = 0; i < size; i++) {
+                for (int j = 0; j < size; j++) {
+                    if (i == 0 || i == size - 1 || j == 0 || j == size - 1) {
+                        cout << texture << "   ";
+                    }
+                    else {
+                        cout << "    ";
+                    }
+                }
+                cout << endl;
+            }
+        }
+
+        cout << endl << "Нажмите Enter для возврата в меню...";
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+        cin.get();
+    }
+
+    int main() {
+        setlocale(LC_ALL, "Russian");
+        while (true) {
+            clearConsole();
+
+            cout << "[ + ] Программа - \"Геометрические фигуры\"" << endl << endl;
+            cout << "[ 1 ] Линия" << endl;
+            cout << "[ 2 ] Квадрат" << endl;
+            cout << "[ 0 ] Выход" << endl << endl;
+
+            int choice;
+            cout << "[ + ] Выберите фигуру: ";
+            cin >> choice;
+
+            if (cin.fail()) {
+                cin.clear();
+                cin.ignore(numeric_limits<streamsize>::max(), '\n');
+                cout << "[ ! ] Пожалуйста, введите число" << endl;
+                cout << "Нажмите Enter для продолжения...";
+                cin.get();
+                continue;
+            }
+
+            if (choice == 0) {
+                clearConsole();
+                cout << "[ + ] Программа завершена. До свидания!" << endl;
+                break;
+            }
+            else if (choice == 1) {
+                drawLine();
+            }
+            else if (choice == 2) {
+                drawSquare();
+            }
+            else {
+                cout << "[ ! ] Неверный выбор. Пожалуйста, выберите 0, 1 или 2" << endl;
+                cout << "Нажмите Enter для продолжения...";
+                cin.ignore(numeric_limits<streamsize>::max(), '\n');
+                cin.get();
+            }
+        }
+
+        return 0;
+    }
